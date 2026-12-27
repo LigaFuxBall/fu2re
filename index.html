@@ -277,4 +277,16 @@ html.abierto #telon{display:none}#telon>svg{grid-row:2;width:min(70vw,38vh,440px
 #telon .moneda{width:clamp(70px,13vh,140px)}
 </style>
 <script>{const t=document.getElementById('telon'),d=document.createElement('div');d.className='abajo';d.append(...t.querySelectorAll(':scope>p,:scope>.moneda,:scope>small,:scope>button'));t.append(d)}</script>
+<style>
+#telon>.abajo{align-self:stretch;justify-content:flex-start;gap:0}
+#telon p{margin-top:-4vh;padding:8px 30px 6px;font-size:clamp(20px,3.6vh,34px);letter-spacing:.18em;text-transform:uppercase;color:#d3ebe2;background:#d9481f;border:4px solid #f2b134;border-radius:40px;box-shadow:0 6px 0 #0d5c5f,0 0 28px #4ff0ff40}
+#telon .firma{margin-top:auto;display:flex;align-items:center;gap:14px;padding:10px 0 4px;text-align:left;font:400 14px/1.4 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d3ebe2}
+#telon .firma .moneda{width:clamp(48px,8vh,76px);flex:none}.firma b{display:block;font:400 18px Righteous,sans-serif;letter-spacing:.06em;color:#f2b134}
+.firma .moneda i{scale:1}
+</style>
+<script>{const m=document.querySelector('#telon .moneda'),f=document.createElement('div'),x=document.createElement('span'),b=document.createElement('b');
+f.className='firma';b.textContent='Universo de Versalles';x.append('Un proyecto del',b);m.before(f);f.append(m,x);
+m.querySelectorAll('i').forEach((i,n)=>i.style.transform='translateZ('+(n-7)*.55+'px)')}</script>
+<style>#telon,#telon *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}</style>
+<script>{const t=document.getElementById('telon');['contextmenu','selectstart','dragstart','copy'].forEach(e=>t.addEventListener(e,v=>v.preventDefault()))}</script>
 </body></html>
