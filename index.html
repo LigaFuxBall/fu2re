@@ -93,7 +93,19 @@ h1{text-shadow:4px 4px 0 var(--tomate),8px 8px 0 var(--noche)}h2{text-shadow:3px
 .ver{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;cursor:zoom-in}
 #visor{padding:12px;border:4px solid var(--mostaza);border-radius:22px;background:var(--noche);color:var(--menta);max-width:96vw;max-height:94vh;text-align:center}#visor::backdrop{background:#03050de0}
 #visor img{display:block;max-width:100%;max-height:76vh;margin:0 auto 10px;border-radius:12px}#visor p{margin:0 auto 10px}
+</style>
+<style>
+html:not(.abierto){overflow:hidden}html:not(.abierto) body>:not(#telon){visibility:hidden}html.abierto #telon{display:none}
+#telon{position:fixed;inset:0;z-index:100;background:#10233a;color:#d3ebe2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center}
+#telon svg{width:min(80vw,58vh,520px);height:auto}#telon .orbitas{transform-origin:256px 256px;animation:giro 14s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#telon .orbitas{animation:none}}
+#telon p{font:400 clamp(28px,7vw,56px)/1.2 Righteous,sans-serif;color:#f2b134}
+#telon button,#telon small{display:none}#telon.admin button,#telon.admin small{display:block}
 </style></head><body>
+<div id="telon"><svg viewBox="0 0 512 512" role="img" aria-label="Fu2re"><circle cx="256" cy="256" r="245" fill="#0d5c5f" stroke="#f2b134" stroke-width="14"/><g class="orbitas" fill="none" stroke="#f2b134" stroke-width="10"><ellipse cx="256" cy="256" rx="195" ry="66"/><ellipse cx="256" cy="256" rx="195" ry="66" transform="rotate(60 256 256)"/><ellipse cx="256" cy="256" rx="195" ry="66" transform="rotate(120 256 256)"/></g><circle cx="256" cy="256" r="110" fill="#d9481f"/><text x="256" y="283" text-anchor="middle" fill="#fff" font-family="Righteous,sans-serif" font-size="76">Fu2re</text></svg>
+<p>Próximamente</p><small role="status"></small><button type="button">Entrar con Google</button></div>
+<script>{const t=document.getElementById('telon'),v=()=>{if(location.hash==='#admin')t.classList.add('admin')};v();addEventListener('hashchange',v);
+t.querySelector('button').onclick=async()=>{if(t.dataset.otra){document.getElementById('salir').click();delete t.dataset.otra;t.querySelector('button').textContent='Entrar con Google';t.querySelector('small').textContent=''}else document.getElementById('google').click()}}</script>
 <header><a class="logo" href="#hero" aria-label="Fu2re, se pronuncia future">Fu<i>2</i>re</a><nav><a href="#divisiones">Divisiones</a><a href="#concurso">Concurso</a><a href="#puntaje">Puntaje</a><a href="#galeria">Feria</a><a href="#contacto">Contacto</a></nav></header>
 <section id="hero"><canvas id="planeta"></canvas><div><h1>La arquitectura<br>de <b>tu país</b></h1><p>Dale a tu nación una identidad que se reconozca.</p><a class="ir" href="#concurso">Participar del concurso</a></div></section>
 <section class="z consola" id="divisiones"><h2>Una firma, muchos reactores</h2><p>Fu2re es un conglomerado del Universo de Versalles. Elegí una división en el tablero.</p>
@@ -148,6 +160,8 @@ const boton=(t,f)=>{const b=el('button',t);b.type='button';b.onclick=()=>f().cat
 async function cargar(){
   const u=ok(await sb.auth.getSession()).session?.user;yo=u||null;
   admin=!!yo&&ok(await sb.rpc('es_admin'));
+  document.documentElement.classList.toggle('abierto',admin);
+  if(yo&&!admin){const t=$('telon');t.dataset.otra=1;t.querySelector('small').textContent=yo.email+' no tiene acceso de admin';t.querySelector('button').textContent='Cerrar sesión';t.classList.add('admin')}
   $('acceso').hidden=!!yo;$('sesion').hidden=$('subir').hidden=!yo;$('crear').hidden=!admin;$('quien').textContent=yo?yo.email+(admin?' (admin)':''):'';
   const cs=ok(await sb.from('concursos').select('*').order('cierra',{ascending:false}));
   const os=ok(await sb.from('publicaciones').select('*,notas(*)').order('creada',{ascending:false}));
