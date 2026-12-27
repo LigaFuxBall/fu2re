@@ -310,11 +310,12 @@ const D=4200,S=[...Array(650)].map(()=>({x:(Math.random()-.5)*2,y:(Math.random()
 const efecto=(clase,x,y)=>{const e=document.createElement('div');e.className=clase;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);e.onanimationend=()=>e.remove()};
 const viajar=()=>{if(t0||!T.classList.contains('listo'))return;t0=performance.now();logo.blur();T.style.setProperty('--rx','0deg');T.style.setProperty('--ry','0deg');T.classList.add('viaje');
 const k=(o,sc,x=0,y=0)=>({offset:o,transform:`translate(${x}px,${y}px) scale(${sc})`});
-const ida=quieto?null:logo.animate([k(0,1),k(.14,.86),k(.2,1.12),k(.34,.5),k(.48,.46,6,-5),k(.62,.5,-6,4),k(.76,.45,5,5),k(.9,.4),k(1,.3)],{duration:D,fill:'forwards',easing:'ease-in-out'});
+const ida=quieto?null:logo.animate([{transform:'scale(1)'},{transform:'scale(.14)'}],{duration:D,fill:'forwards',easing:'cubic-bezier(.45,0,.25,1)'});
 setTimeout(()=>{const r=logo.getBoundingClientRect(),v=copia();if(!quieto)efecto('destello',0,0);window.dentro=true;R.classList.add('abierto');document.body.dataset.v='inicio';scrollTo(0,0);
 const q=em.getBoundingClientRect(),dx=q.left+q.width/2-r.left-r.width/2,dy=q.top+q.height/2-r.top-r.height/2,f=q.width/r.width;
-v.classList.add('viajero');Object.assign(v.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(v);em.style.visibility='hidden';ida&&ida.cancel();
-v.animate([k(0,1),k(.5,f*1.3,dx,dy),k(.75,f*.93,dx,dy),k(1,f,dx,dy)],{duration:quieto?1:1500,easing:'ease-out',fill:'forwards'}).onfinish=()=>{v.remove();em.style.visibility='';T.classList.remove('viaje');t0=0;
+v.classList.add('viajero');Object.assign(v.style,{left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px'});document.body.append(v);em.style.visibility='hidden';ida&&ida.cancel();
+const n0=r.width/q.width,paso=(o,sc,m=0)=>({offset:o,transform:`translate(${-dx*m}px,${-dy*m}px) scale(${sc})`,easing:'ease-in-out'});
+v.animate([paso(0,n0,1),paso(.42,1.28),paso(.6,.86),paso(.75,1.1),paso(.88,.96),paso(1,1)],{duration:quieto?1:1500,fill:'forwards'}).onfinish=()=>{v.remove();em.style.visibility='';T.classList.remove('viaje');t0=0;
 if(!quieto)efecto('onda',q.left+q.width/2,q.top+q.height/2)}},quieto?0:D)};
 logo.onclick=viajar;logo.setAttribute('tabindex','0');logo.onkeydown=e=>{if(e.key==='Enter')viajar()};
 (function f(n){requestAnimationFrame(f);const w=innerWidth,h=innerHeight;
