@@ -294,4 +294,35 @@ m.querySelectorAll('i').forEach((i,n)=>i.style.transform='translateZ('+(n-7)*.55
 <script>{const b=document.getElementById('entrar');
 b.onclick=()=>{window.dentro=true;document.documentElement.classList.add('abierto');scrollTo(0,0)};
 document.querySelector('#telon p').after(b)}</script>
+<style>
+body{background:#10233a}#hero{background:transparent!important}#planeta{display:none}
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#hero>.emblema{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(68vw,42vh,430px);filter:drop-shadow(0 0 30px #4ff0ff55)}
+.orbitas{transform-origin:256px 256px;animation:giro 14s linear infinite}
+body[data-v=inicio] #aviso,#muro>p{color:#d3ebe2}
+#portal{display:none;position:fixed;inset:0;z-index:90;background:#050c18;place-items:center;overflow:hidden}
+html.abierto.portal{overflow:hidden}html.abierto.portal #portal{display:grid}html.abierto.portal body>:not(#portal,#telon){visibility:hidden}
+#portal canvas{position:absolute;inset:0;width:100%;height:100%}
+#portal button{all:unset;position:relative;cursor:pointer;width:min(72vw,52vh,480px);text-align:center;color:#d3ebe2;font:400 18px Righteous,sans-serif;letter-spacing:.2em;transition:transform 1.4s cubic-bezier(.7,0,.9,.4),opacity .5s .9s}
+#portal button:focus-visible{outline:3px solid #4ff0ff;border-radius:20px}#portal button svg{width:100%;filter:drop-shadow(0 0 30px #4ff0ff66)}
+#portal.salto button{transform:scale(.05);opacity:0}#portal{transition:opacity .5s}#portal.fin{opacity:0}
+</style>
+<canvas id="fondo" aria-hidden="true"></canvas>
+<div id="portal"><canvas aria-hidden="true"></canvas><button type="button" aria-label="Entrar a Fu2Re"></button></div>
+<script>{const R=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,logo=document.querySelector('#telon>svg'),
+hero=document.getElementById('hero'),P=document.getElementById('portal'),btn=P.querySelector('button'),
+copia=()=>{const c=logo.cloneNode(true);c.removeAttribute('style');return c},em=copia();em.classList.add('emblema');hero.append(em);
+btn.append(copia(),'TOCÁ PARA ENTRAR');
+let visto=false;try{visto=!!sessionStorage.getItem('fu2re-visto')}catch(e){}if(!visto)R.classList.add('portal');
+const E=[...Array(220)].map(()=>[Math.random()-.5,Math.random()-.5,Math.random()*.8+.2]),c1=document.getElementById('fondo'),c2=P.querySelector('canvas');
+let mx=-999,my=-999,t0=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const medir=c=>{if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);return x};
+btn.onclick=()=>{if(t0)return;t0=performance.now();P.classList.add('salto');
+setTimeout(()=>P.classList.add('fin'),quieto?0:1700);setTimeout(()=>{R.classList.remove('portal');try{sessionStorage.setItem('fu2re-visto','1')}catch(e){}scrollTo(0,0)},quieto?300:2200)};
+(function f(n){requestAnimationFrame(f);if(!R.classList.contains('abierto'))return;const w=innerWidth,h=innerHeight;
+if(R.classList.contains('portal')){const x=medir(c2),k=t0&&!quieto?Math.min(1,(n-t0)/1800):0,cx=w/2,cy=h/2,M=Math.max(w,h);
+for(const e of E){const z=e[2],v=k*k*.09;e[0]*=1+v*z;e[1]*=1+v*z;if(Math.abs(e[0])>.6||Math.abs(e[1])>.6){e[0]=(Math.random()-.5)*.3;e[1]=(Math.random()-.5)*.3}
+const px=cx+e[0]*M,py=cy+e[1]*M,l=1-k*k*.45*z;x.strokeStyle=k?'#aef6ff':'#d3ebe2';x.lineWidth=z*2.5;x.lineCap='round';x.beginPath();x.moveTo(cx+(px-cx)*l,cy+(py-cy)*l);x.lineTo(px+.5,py);x.stroke()}}
+else{const x=medir(c1);for(let i=0;i<90;i++){const [a,b,p]=E[i],px=(((a+.5)*w+(quieto?0:n*.008*p))%w+w)%w,py=(b+.5)*h,d=Math.hypot(px-mx,py-my);
+x.globalAlpha=p;x.fillStyle='#d3ebe2';x.beginPath();x.arc(px,py,p*2,0,7);x.fill();if(d<170){x.globalAlpha=1-d/170;x.strokeStyle='#4ff0ff';x.beginPath();x.moveTo(px,py);x.lineTo(mx,my);x.stroke()}}x.globalAlpha=1}})()}</script>
 </body></html>
